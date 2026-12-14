@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orca × TriBody · 三体观测台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+<script defer src="./orbit.js"></script><script defer src="./demo-data.js"></script><script defer src="./view.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true">
+   <circle cx="22" cy="22" r="17"/><path d="M2 27Q16 16 42 17M7 35Q17 10 31 4"/>
+   <g fill="currentColor"><circle cx="12" cy="22" r="3"/><circle cx="29" cy="10" r="2.5"/><circle cx="33" cy="29" r="1.8"/></g>
+  </svg>
+  <h1>三体观测台</h1><span>Orca <i>×</i> TriBody</span>
+ </div>
+ <div class="tools"><span class="tag">模拟演示</span><b id="conn" role="status">正在连接</b><time id="clock">--:--:--</time></div>
+</header>
+<main>
+ <section class="sky" aria-label="星盘">
+  <div class="actions">
+   <button id="motion">暂停动画</button>
+   <button id="reset"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="6.5"/><path d="M10 0v6m0 8v6M0 10h6m8 0h6"/></svg>复位视角</button>
+  </div>
+  <div class="scene"><canvas aria-label="三颗 Agent 星球，可拖动旋转"></canvas>
+   <button class="planet"></button><button class="planet"></button><button class="planet"></button>
+  </div>
+  <div class="legend"><span>工作脉冲</span><span>会话卫星 <em>每星最多 6 颗</em></span><span>交接光流 <em>未接入</em></span></div>
+ </section>
+ <aside>
+  <div class="top"><h2>观测对象</h2><div id="cards" aria-label="切换观测对象"><button></button><button></button><button></button></div></div>
+  <div id="detail"></div>
+  <div class="foot"><span id="version">Orca</span><span>进程数仅供参考</span></div>
+ </aside>
+ <section class="timeline">
+  <div class="top"><h2>观测记录</h2><div id="filter"><button aria-pressed="true">全部</button><button>本次连接</button><button>历史活动</button></div></div>
+  <div id="events"></div>
+ </section>
+ <footer><span id="note"></span><span>离线示例</span></footer>
+</main></body></html>

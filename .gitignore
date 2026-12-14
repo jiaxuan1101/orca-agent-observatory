@@ -1,0 +1,9 @@
+.instance
+.stop
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.zip
+RELEASE-PLAN.local.md

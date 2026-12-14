@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+const html=read('demo.html'),view=read('view.js'),ctx={window:{}};
+assert.match(html,/模拟演示/);
+assert.match(html,/src="\.\/demo-data\.js"[\s\S]*src="\.\/view\.js"/);
+for(const m of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) assert(fs.existsSync(path.join(__dirname,m[1])));
+vm.runInNewContext(read('demo-data.js'),ctx);
+const s=ctx.window.orcaObservatoryDemo;
+assert.equal(JSON.stringify(s.nodes.map(n=>n.id)),JSON.stringify(['codex','antigravity','mimo-code']));
+assert.equal(s.nodes[0].live.counts.working,3);
+assert.match(view,/if\(demo\)data=demo;render\(\);if\(!demo\)poll\(\);/);
+assert(!/prompt|lastAssistantMessage|orcaSessionId|workspace/.test(JSON.stringify(s)));
+console.log('PASS: offline demo assets, fixture contract, no polling in demo mode');
